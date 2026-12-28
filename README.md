@@ -56,6 +56,6 @@ The evaluation validates deterministic ranking using synthetic vectors. It is no
 
 This is a local prototype, **not a public multi-user service**. Workspace keys isolate storage but are not authentication. Extracted text and embeddings persist locally in data/; protect that directory and delete the relevant workspace database when no longer needed. Do not upload sensitive or unauthorized documents. Text passages are sent to an external model provider, and model responses may be inaccurate or contain incomplete citations. Scanned PDFs require OCR. No raw uploads or API keys are intentionally written to disk.
 
-## Maintainer
+## Author
 
 **Yogesh Kamble** ([@yogesh-84](https://github.com/yogesh-84)).
