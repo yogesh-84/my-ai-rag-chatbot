@@ -1,47 +1,59 @@
-# AI RAG Chatbot
+# Document RAG
 
-A Streamlit-based retrieval-augmented generation (RAG) prototype that enables users to ask questions about uploaded PDF or text documents through LlamaIndex and OpenAI.
+A local-first retrieval-augmented generation prototype using Streamlit, OpenAI embeddings and chat, and a persistent SQLite vector store. Upload selected PDF/TXT files, organize collections, retrieve relevant passages and inspect cited sources.
 
-## Workflow
+## Highlights
 
-1. Enter an OpenAI API key and upload PDF or TXT documents.
-2. Process files with LlamaIndex to construct a vector index.
-3. Ask a question through the chat interface.
-4. The chat engine retrieves document context and generates an answer.
+- In-memory extraction with page metadata, chunking and upload limits
+- Separate workspace databases and session-local API clients
+- Persistent named collections with embedding-model consistency
+- Source excerpts, page references and similarity scores
+- Conversation reset, validation and error handling
+- Offline retrieval smoke evaluation and automated unit tests
 
-## Tech stack
+## Architecture
 
-Python · Streamlit · LlamaIndex · OpenAI
+```text
+PDF / TXT -> extract + chunk -> embed -> workspace SQLite database
+Question -> embed -> cosine retrieval -> source-grounded prompt -> answer + sources
+```
 
-## Getting started
-
-Requires Python, pip and an OpenAI API key with access to the model used by the application.
+## Run locally
 
 ```bash
 git clone https://github.com/yogesh-84/my-ai-rag-chatbot.git
 cd my-ai-rag-chatbot
 python -m venv .venv
-# Activate the virtual environment for your shell.
+# Activate the environment for your shell.
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Enter the key in the application's password field and upload a small non-sensitive sample. API calls may incur costs, and model availability or dependency compatibility may require updates.
+Enter your own OpenAI API key in the sidebar. Create a collection, index non-sensitive documents, then ask a question. The default models are configurable; access and cost depend on your provider account. Save the private workspace key to reopen existing local collections.
 
-## Project structure
+Optional environment variables (set in your shell): RAG_DATA_DIR, EMBEDDING_MODEL, CHAT_MODEL.
 
-| File | Purpose |
-| --- | --- |
-| `app.py` | Document upload, indexing and chat interface |
-| `requirements.txt` | Python dependencies |
+### Docker (local only)
 
-## Limitations and privacy
+```bash
+docker build -t document-rag .
+docker volume create rag-data
+docker run --rm -p 127.0.0.1:8501:8501 -v rag-data:/app/data document-rag
+```
 
-- This is a prototype, not a production-ready multi-user service.
-- Uploaded files are saved to the working directory, and the document loader can read files in that directory. Test in a dedicated local directory with non-sensitive material only.
-- Retrieved document context is sent to an external model provider. Never upload confidential data or commit API keys.
-- Verify generated answers against their source documents.
+Use the app at http://localhost:8501.
 
-## Attribution
+## Tests and evaluation
 
-The application source credits **Sahil Shaikh**. This repository retains that attribution.
+```bash
+python -m unittest discover -s tests -v
+python evaluate.py
+```
+
+The evaluation validates deterministic ranking using synthetic vectors. It is not a benchmark of real-world retrieval or language-model accuracy. Add representative question/answer pairs and judge retrieval recall and answer grounding before deployment.
+
+## Privacy, limits and attribution
+
+This is a local prototype, **not a public multi-user service**. Workspace keys isolate storage but are not authentication. Extracted text and embeddings persist locally in data/; protect that directory and delete the relevant workspace database when no longer needed. Do not upload sensitive or unauthorized documents. Text passages are sent to an external model provider, and model responses may be inaccurate or contain incomplete citations. Scanned PDFs require OCR. No raw uploads or API keys are intentionally written to disk.
+
+The original app source credits **Sahil Shaikh**. This repository retains the original attribution. Verify reuse permissions before distributing modified code.
