@@ -52,10 +52,10 @@ python evaluate.py
 
 The evaluation validates deterministic ranking using synthetic vectors. It is not a benchmark of real-world retrieval or language-model accuracy. Add representative question/answer pairs and judge retrieval recall and answer grounding before deployment.
 
-## Privacy, limits and attribution
+## Privacy and limits
 
 This is a local prototype, **not a public multi-user service**. Workspace keys isolate storage but are not authentication. Extracted text and embeddings persist locally in data/; protect that directory and delete the relevant workspace database when no longer needed. Do not upload sensitive or unauthorized documents. Text passages are sent to an external model provider, and model responses may be inaccurate or contain incomplete citations. Scanned PDFs require OCR. No raw uploads or API keys are intentionally written to disk.
 
-**Maintainer: Yogesh Kamble** ([@yogesh-84](https://github.com/yogesh-84)).
+## Maintainer
 
-The previous application source credits **Sahil Shaikh**; original source attribution is retained. Verify reuse permissions before distributing modified code.
+**Yogesh Kamble** ([@yogesh-84](https://github.com/yogesh-84)).

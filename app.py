@@ -110,4 +110,4 @@ if question and question.strip():
         st.error("Unable to answer. Check API credentials, model availability and your connection.")
 if not models:
     st.info("Index a document collection to begin.")
-st.caption("Maintained by Yogesh Kamble · Original source attribution in README.")
+st.caption("Maintained by Yogesh Kamble")
